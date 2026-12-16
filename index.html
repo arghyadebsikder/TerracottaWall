@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#1B2146">
 <title>The Terracotta Wall</title>
+<meta name="description" content="An endless wall of carved Bengal terracotta plaques. Scroll to fall in.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%3E%3Crect%20width=%2232%22%20height=%2232%22%20rx=%226%22%20fill=%22%231B2146%22/%3E%3Crect%20x=%226%22%20y=%228%22%20width=%2220%22%20height=%224%22%20fill=%22%23C8643C%22/%3E%3Crect%20x=%226%22%20y=%2214%22%20width=%2220%22%20height=%224%22%20fill=%22%23C8643C%22/%3E%3Crect%20x=%226%22%20y=%2220%22%20width=%2220%22%20height=%224%22%20fill=%22%23C8643C%22/%3E%3C/svg%3E" type="image/svg+xml">
+<meta property="og:title" content="The Terracotta Wall">
+<meta property="og:description" content="An endless wall of carved Bengal terracotta plaques. Scroll to fall in.">
+<meta property="og:image" content="https://infinitestaircase.arghya.online/preview.png">
+<meta property="og:url" content="https://infinitestaircase.arghya.online/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 
 <!-- ======================================================================
   1. SETTINGS  -  the only part you need to edit.
@@ -66,6 +74,13 @@ window.SETTINGS = {
          color:#3a2410;background:linear-gradient(145deg,#e6c273,#C9973F 45%,#9a7229);
          box-shadow:0 1px 0 #fff6 inset,0 -1px 0 #0004 inset,0 3px 8px #0007;pointer-events:none;text-shadow:0 1px 0 #ffffff66}
   #depth b{font-size:15px;letter-spacing:.06em}
+  #credit{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:3;
+         padding:5px 12px 4px;border-radius:3px;font:700 11px/1.2 Georgia,serif;letter-spacing:.08em;
+         color:#3a2410;background:linear-gradient(145deg,#e6c273,#C9973F 45%,#9a7229);
+         box-shadow:0 1px 0 #fff6 inset,0 -1px 0 #0004 inset,0 3px 8px #0007;text-shadow:0 1px 0 #ffffff66}
+  #credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  #credit a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media (max-width:480px){#credit{font-size:10px;padding:4px 8px 3px}}
   #mute{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));z-index:3;
         width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;color:#3a2410;
         background:linear-gradient(145deg,#e6c273,#C9973F 45%,#9a7229);
@@ -73,7 +88,7 @@ window.SETTINGS = {
   #mute:focus-visible,#gl:focus-visible{outline:3px solid #fff;outline-offset:2px}
   #mute svg{width:22px;height:22px;display:block;margin:auto}
   #mute .off{display:none} #mute[aria-pressed=true] .on{display:none} #mute[aria-pressed=true] .off{display:block}
-  #hint{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;
+  #hint{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 36px);transform:translateX(-50%);z-index:3;
         font:italic 15px Georgia,serif;color:#E3B98F;background:#1B2146cc;padding:6px 16px;border-radius:20px;
         pointer-events:none;transition:opacity 1.2s;white-space:nowrap}
   #hint.gone{opacity:0}
@@ -101,10 +116,11 @@ window.SETTINGS = {
 
 <div id="ctl" role="group" aria-label="Controls">
   <label>Wall text <input id="ctlText" type="text" maxlength="90" autocomplete="off"></label>
-  <label>Unwind <input id="ctlWind" type="range" min="0" max="2" step="0.01"></label>
+  <label title="How tightly the wall spirals into itself">Unwind <input id="ctlWind" type="range" min="0" max="2" step="0.01" aria-label="Unwind: how tightly the wall spirals"></label>
   <span id="ctlLinks"></span>
 </div>
 <div id="depth" aria-live="off">Depth <b id="depthNum">0</b></div>
+<div id="credit">Original <a href="https://claude.ai/artifact/1SYiyUCfP3N4FB1LVNcfbU" target="_blank" rel="noopener noreferrer">artifact</a> &middot; Made by <a href="https://arghya.online" target="_blank" rel="noopener noreferrer">Arghya</a></div>
 <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound (M)" title="Mute (M)">
   <svg class="on" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
