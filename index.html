@@ -2,6 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+/* dir.arghya.online hand-off: arrival animation. Does nothing unless you came from the directory. Source: github.com/arghyadebsikder/dir/hop/hop.js */
+/* hop.js: arrival half of the dir.arghya.online hand-off.
+ * Paste this whole file inside a <script> in <head>, before any stylesheet, on each site you want seamless.
+ * If the dir_hop cookie is present it covers the page in the color the directory ended on, then plays
+ * the matching reveal once the page has loaded. Without the cookie it does nothing. */
+(function () {
+  var m = document.cookie.match(/(?:^|; )dir_hop=([a-z]+)\.([0-9a-f]{6})\.(\d+)\.(\d+)/);
+  if (!m) return;
+  document.cookie = 'dir_hop=;Max-Age=0;Path=/;Domain=.arghya.online';
+  var T = m[1], C = '#' + m[2], X = +m[3], Y = +m[4], D = document.documentElement;
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var E = 'cubic-bezier(.2,.8,.2,1)', DUR = 360;
+  var els = [];
+  function sheet(css) {
+    var s = document.createElement('div');
+    s.style.cssText = 'position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:' + C + ';' + (css || '');
+    D.appendChild(s); els.push(s); return s;
+  }
+  var main = sheet();
+  var done = false;
+  function clean() { els.forEach(function (e) { e.remove(); }); }
+  function reveal() {
+    if (done) return; done = true;
+    var f = { duration: DUR, easing: E, fill: 'forwards' };
+    var end = function (a) { a.onfinish = clean; };
+    if (rm) return end(main.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }));
+    if (T === 'terminal') {                       // split open along the center line
+      main.style.clipPath = 'inset(0 0 50% 0)';
+      var b = sheet('clip-path:inset(50% 0 0 0)');
+      main.animate([{ transform: 'none' }, { transform: 'translateY(-100%)' }], f);
+      end(b.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], f));
+    } else if (T === 'transit') {                 // doors
+      main.style.clipPath = 'inset(0 50% 0 0)';
+      var r = sheet('clip-path:inset(0 0 0 50%)');
+      main.animate([{ transform: 'none' }, { transform: 'translateX(-100%)' }], f);
+      end(r.animate([{ transform: 'none' }, { transform: 'translateX(100%)' }], f));
+    } else if (T === 'keys' || T === 'cards') {    // shrink back to where the key or card was
+      end(main.animate([{ clipPath: 'inset(0 0 0 0 round 0)' }, { clipPath: 'inset(' + Y + '% ' + (100 - X) + '% ' + (100 - Y) + '% ' + X + '% round 10px)' }], f));
+    } else if (T === 'index') {                    // wipe upward
+      end(main.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }], f));
+    } else {                                       // map, dark: an iris opens from the point
+      var R = Math.hypot(innerWidth, innerHeight), t0 = performance.now(), soft = T === 'dark' ? 90 : 0;
+      (function tick(n) {
+        var k = Math.min(1, (n - t0) / DUR), e = 1 - Math.pow(1 - k, 3), r = e * (R + soft);
+        var g = 'radial-gradient(circle at ' + X + '% ' + Y + '%,transparent ' + Math.max(0, r - soft) + 'px,#000 ' + r + 'px)';
+        main.style.webkitMaskImage = main.style.maskImage = g;
+        k < 1 ? requestAnimationFrame(tick) : clean();
+      })(t0);
+    }
+  }
+  var ready = false, held = false;
+  function go() { if (ready && held) reveal(); }
+  setTimeout(function () { held = true; go(); }, 90);           // hold one beat so the color frame is seen
+  addEventListener('load', function () { ready = true; go(); });
+  setTimeout(reveal, 3000);                                       // never trap a slow page
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#1B2146">
 <title>The Terracotta Wall</title>
